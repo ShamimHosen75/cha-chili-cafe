@@ -9,7 +9,7 @@ const MANIFESTO = 'Whole spices, full-cream milk and Assam leaf, boiled up *thre
 const RULES = [
   ['01', 'Nothing from a tin.', 'Ginger, cardamom, clove, cinnamon and pepper are bruised by hand at 5:40 every morning. If you can’t smell it from the lane, we start again.'],
   ['02', 'Three boils. No shortcuts.', 'Up to the rim, down from the flame, three times over. The third boil is where the spice and the milk finally agree.'],
-  ['03', 'Poured, never ladled.', 'Every glass gets the long pour from a full arm’s height. It cools the chai by a degree and gives it a froth you can hear.'],
+  ['03', 'Poured, never ladled.', 'Every glass gets the long pour from a full arm’s height. It cools the cha by a degree and gives it a froth you can hear.'],
 ]
 
 export default function HouseRules() {
@@ -64,10 +64,10 @@ export default function HouseRules() {
           <div>
             <div className="flex items-center gap-5">
               <Svg name="house-seal" className="h-24 w-24 shrink-0 md:h-28 md:w-28" />
-              <h3 className="display text-[clamp(1.9rem,3.4vw,2.9rem)]">The cutting glass,<br /><span className="text-mustard">in section.</span></h3>
+              <h3 className="display text-[clamp(1.9rem,3.4vw,2.9rem)]">The cha glass,<br /><span className="text-mustard">in section.</span></h3>
             </div>
             <Svg name="blueprint" className="blueprint mt-6 w-full max-w-[540px]" />
-            <p className="mt-4 max-w-md text-cream/65">Ninety millilitres, fluted sides, a rim that rolls instead of chipping. Every chai stall in the city uses this glass, and it is perfect. We didn’t try to improve it.</p>
+            <p className="mt-4 max-w-md text-cream/65">Ninety millilitres, fluted sides, a rim that rolls instead of chipping. Every tong dokan in Dhaka uses this glass, and it is perfect. We didn’t try to improve it.</p>
           </div>
         </div>
 

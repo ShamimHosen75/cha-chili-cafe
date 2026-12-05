@@ -79,7 +79,8 @@ export function ClosingBanner() {
         </div>
         <div className="cb-copy relative z-10 max-w-xl p-8 py-14 sm:p-14 md:py-24">
           <p className="eyebrow mb-4 text-cream/70">One more thing</p>
-          <h2 className="display text-[clamp(2.4rem,5vw,4.4rem)]">The table’s free.<br /><span className="text-mustard">The chai’s on.</span></h2>
+          <h2 className="display text-[clamp(2.4rem,5vw,4.4rem)]">The table’s free.<br /><span className="text-mustard">The cha’s on.</span></h2>
+          <p lang="bn" className="bangla mt-3 text-xl text-cream/60">টেবিল খালি, চা চুলায়।</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button className="btn btn-light" onClick={() => scrollToId('visit')}>Find the café →</button>
             <button className="btn btn-ghost" onClick={() => scrollToId('the-counter')}><span>See the menu</span></button>
@@ -105,11 +106,11 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <p className="eyebrow mb-4 text-cream/50">The regulars’ list</p>
-          <h3 className="display text-[clamp(1.9rem,3.4vw,2.8rem)]">Your first cutting is on us. <span className="text-mustard">The second you’ll want anyway.</span></h3>
+          <h3 className="display text-[clamp(1.9rem,3.4vw,2.8rem)]">Your first cup is on us. <span className="text-mustard">The second you’ll want anyway.</span></h3>
           {pass ? (
             <div className="mt-6 inline-flex items-center gap-4 rounded-2xl border border-dashed border-mustard/60 px-5 py-4">
               <span className="font-serif text-3xl font-extrabold text-mustard">{pass}</span>
-              <span className="eyebrow text-[9px] text-cream/60">Show this at the counter<br />for a free cutting</span>
+              <span className="eyebrow text-[9px] text-cream/60">Show this at the counter<br />for a free cup of cha</span>
             </div>
           ) : (
             <form onSubmit={submit} className="mt-6 flex max-w-md items-center gap-2 border-b border-cream/30 pb-2">
@@ -122,7 +123,7 @@ export function Footer() {
         <nav>
           <p className="eyebrow mb-4 text-cream/50">Explore</p>
           <ul className="space-y-2 text-cream/80">
-            {[['The chai', 'the-first-pan'], ['Menu', 'the-counter'], ['The dunk test', 'the-dunk-test'], ['Visit', 'visit'], ['Reviews', 'the-regulars']].map(([l, id]) => (
+            {[['The cha', 'the-first-pan'], ['Menu', 'the-counter'], ['The dunk test', 'the-dunk-test'], ['Visit', 'visit'], ['Reviews', 'the-regulars']].map(([l, id]) => (
               <li key={id}><button onClick={() => scrollToId(id)} className="transition-colors hover:text-mustard">{l}</button></li>
             ))}
           </ul>
@@ -147,8 +148,8 @@ export function Footer() {
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 border-t border-cream/10 px-4 py-6 sm:px-8">
-        <span className="eyebrow text-[9px] text-cream/40">© 2026 {BRAND} Café · Old Delhi</span>
-        <span className="eyebrow text-[9px] text-cream/40">Chai boiled fresh every eleven minutes</span>
+        <span className="eyebrow text-[9px] text-cream/40">© 2026 {BRAND} Café · Puran Dhaka · <span lang="bn" className="bangla normal-case tracking-normal">পুরান ঢাকা</span></span>
+        <span className="eyebrow text-[9px] text-cream/40">Cha boiled fresh every eleven minutes</span>
       </div>
     </footer>
   )

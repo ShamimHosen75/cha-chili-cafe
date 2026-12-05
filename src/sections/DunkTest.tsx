@@ -5,9 +5,9 @@ import { Svg } from '../art'
 
 const BISCUITS = [
   { id: 'glucose', name: 'Glucose', sub: 'the classic', lo: 2.4, hi: 3.2, done: 4, line: 'Glucose: three seconds. It forgives nothing after four.' },
-  { id: 'rusk', name: 'Rusk', sub: 'twice baked', lo: 4.5, hi: 6, done: 7.5, line: 'Rusk: built like a brick. Give it time, it wants to be soaked.' },
-  { id: 'osmania', name: 'Osmania', sub: 'sweet & salty', lo: 2, hi: 2.8, done: 3.4, line: 'Osmania: buttery and brave, and gone before you blink.' },
-  { id: 'nankhatai', name: 'Nankhatai', sub: 'ghee shortbread', lo: 1.2, hi: 1.8, done: 2.4, line: 'Nankhatai: pure ghee. Barely kiss the chai, then run.' },
+  { id: 'toast', name: 'Toast', sub: 'twice baked', lo: 4.5, hi: 6, done: 7.5, line: 'Toast biscuit: built like a brick. Give it time, it wants to be soaked.' },
+  { id: 'bela', name: 'Bela', sub: 'Chattogram classic', lo: 2, hi: 2.8, done: 3.4, line: 'Bela biscuit: buttery and brave, and gone before you blink.' },
+  { id: 'bakarkhani', name: 'Bakarkhani', sub: 'Old Dhaka flaky', lo: 1.2, hi: 1.8, done: 2.4, line: 'Bakarkhani: a hundred flaky layers. Barely kiss the cha, then run.' },
 ]
 
 const DIP = 205
@@ -90,7 +90,7 @@ export default function DunkTest() {
   useEffect(() => () => cancelAnimationFrame(raf.current), [])
 
   const pct = (v: number) => `${(v / b.done) * 100}%`
-  const msg = result === 'saved' ? 'Perfect dunk. Eat it before it changes its mind.' : result === 'lost' ? 'The chai won. Fish it out with a spoon.' : result === 'dry' ? 'Too timid. That biscuit is still dry.' : b.line
+  const msg = result === 'saved' ? 'Perfect dunk. Eat it before it changes its mind.' : result === 'lost' ? 'The cha won. Fish it out with a spoon.' : result === 'dry' ? 'Too timid. That biscuit is still dry.' : b.line
 
   return (
     <section id="the-dunk-test" ref={root} className="relative overflow-hidden bg-cream py-24 md:py-32">
@@ -98,7 +98,7 @@ export default function DunkTest() {
         <div className="dunk-head">
           <p className="eyebrow mb-4 text-chili">09 · Play with your food</p>
           <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)]">The dunk<br /><span className="text-chili">test.</span></h2>
-          <p className="mt-6 max-w-md text-bark/70">Every biscuit has a number. Hold the button to dunk, and let go before the chai wins.</p>
+          <p className="mt-6 max-w-md text-bark/70">Every biscuit has a number. Hold the button to dunk, and let go before the cha wins.</p>
 
           <div className="mt-8 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {BISCUITS.map((x, i) => (

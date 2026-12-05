@@ -5,9 +5,9 @@ import { Svg } from '../art'
 import { liveWhileVisible } from '../lib/scroll'
 
 const STEPS = [
-  { n: '01', time: '5:40 am · the first pan', a: 'Ginger first.', b: 'Always pounded.', copy: 'Every spice goes into the water whole and bruised, never as a powder. Then two heaped spoons of Assam leaf.' },
+  { n: '01', time: '5:40 am · the first pan', a: 'Ginger first.', b: 'Always pounded.', copy: 'Every spice goes into the water whole and bruised, never as a powder. Then two heaped spoons of Sylhet leaf from the Srimangal gardens.' },
   { n: '02', time: 'The milk', a: 'Then the milk,', b: 'all at once.', copy: 'Full-cream milk, straight into the boiling tea. No measuring jug, no hesitation, no polite splash.' },
-  { n: '03', time: 'No shortcuts', a: 'Boiled up', b: 'three times.', copy: 'Let it rise. Turn it down. Bring it back. Three boils for a chai that stays with you all afternoon.' },
+  { n: '03', time: 'No shortcuts', a: 'Boiled up', b: 'three times.', copy: 'Let it rise. Turn it down. Bring it back. Three boils for a cha that stays with you all afternoon.' },
 ]
 
 const SPICES = [

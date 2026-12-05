@@ -2,11 +2,11 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { Svg } from '../art'
-import { ADDRESS, DAY, HOURS, PHONE } from '../lib/data'
+import { ADDRESS, DAY, HOURS, NEAREST, PHONE, TIME_ZONE } from '../lib/data'
 import { scrollToId } from '../lib/scroll'
 
-function delhiHour() {
-  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date())
+function dhakaHour() {
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TIME_ZONE, hour: 'numeric', minute: 'numeric', hour12: false }).formatToParts(new Date())
   const h = Number(parts.find((p) => p.type === 'hour')?.value ?? 0)
   const m = Number(parts.find((p) => p.type === 'minute')?.value ?? 0)
   return h + m / 60
@@ -14,7 +14,7 @@ function delhiHour() {
 
 export default function Visit() {
   const root = useRef<HTMLElement>(null)
-  const h = delhiHour()
+  const h = dhakaHour()
   const open = h >= 6 && h < 23
   const nowIdx = DAY.reduce((acc, d, i) => (h >= d.h ? i : acc), -1)
 
@@ -31,7 +31,7 @@ export default function Visit() {
     q('.stat-num').forEach((el: HTMLElement) => {
       const target = Number(el.dataset.to)
       const o = { v: 0 }
-      gsap.to(o, { v: target, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-IN') } })
+      gsap.to(o, { v: target, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%' }, onUpdate: () => { el.textContent = Math.round(o.v).toLocaleString('en-US') } })
     })
   }, { scope: root })
 
@@ -42,8 +42,9 @@ export default function Visit() {
           <div>
             <p className="eyebrow mb-4 text-mustard">10 · Find us</p>
             <h2 className="display text-[clamp(2.4rem,5.6vw,5.2rem)]">Fourteen tables,<br /><span className="text-mustard">one long counter.</span></h2>
+            <p lang="bn" className="bangla mt-3 text-lg text-cream/60">পুরান ঢাকার লালবাগে</p>
           </div>
-          <p className="max-w-sm text-cream/65 md:pb-3">Marble tops, bentwood chairs and a ceiling fan that has seen things. Come for one cutting, stay for the argument about cricket.</p>
+          <p className="max-w-sm text-cream/65 md:pb-3">Marble tops, bentwood chairs and a ceiling fan that has seen things. Come for one cup, stay for the argument about cricket.</p>
         </div>
 
         <div className="relative mt-14">
@@ -59,7 +60,7 @@ export default function Visit() {
             <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
               <dt className="eyebrow pt-0.5 text-[10px] text-bark/50">Hours</dt><dd>{HOURS}</dd>
               <dt className="eyebrow pt-0.5 text-[10px] text-bark/50">Phone</dt><dd>{PHONE}</dd>
-              <dt className="eyebrow pt-0.5 text-[10px] text-bark/50">Nearest</dt><dd>Chawri Bazar metro · 6 min walk</dd>
+              <dt className="eyebrow pt-0.5 text-[10px] text-bark/50">Nearest</dt><dd>{NEAREST}</dd>
             </dl>
             <div className="mt-5 flex flex-wrap gap-2">
               <a className="btn btn-dark !py-2.5 text-xs" href={`tel:${PHONE.replace(/\s/g, '')}`}>Hold a table →</a>
@@ -70,7 +71,8 @@ export default function Visit() {
 
         <div className="day mt-24 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <h3 className="display text-[clamp(2rem,4vw,3.2rem)]">A day at<br /><span className="text-mustard">the chai house.</span></h3>
+            <h3 className="display text-[clamp(2rem,4vw,3.2rem)]">A day at<br /><span className="text-mustard">the cha ghar.</span></h3>
+            <p lang="bn" className="bangla mt-3 text-lg text-cream/60">চা ঘরের একটি দিন</p>
             <ol className="mt-8 border-t border-cream/15">
               {DAY.map((d, i) => (
                 <li key={d.t} className={`day-row grid grid-cols-[4.5rem_1fr_auto] items-center gap-4 border-b border-cream/15 py-4 ${i === nowIdx ? 'text-mustard' : ''}`}>
@@ -88,7 +90,7 @@ export default function Visit() {
         </div>
 
         <div className="mt-24 grid grid-cols-2 gap-8 border-t border-cream/15 pt-12 md:grid-cols-4">
-          {[[1427, 'cuttings poured a day'], [11, 'minutes, every batch'], [14, 'tables, first come'], [17, 'hours the pan stays on']].map(([n, l]) => (
+          {[[1427, 'cups poured a day'], [11, 'minutes, every batch'], [14, 'tables, first come'], [17, 'hours the pan stays on']].map(([n, l]) => (
             <div key={l}>
               <span className="stat-num block font-serif text-[clamp(2.6rem,5vw,4rem)] font-extrabold text-mustard" data-to={n}>0</span>
               <span className="eyebrow text-[10px] text-cream/50">{l}</span>

@@ -26,7 +26,7 @@ export default function Table() {
         <div className="table-copy">
           <p className="eyebrow mb-4 text-chili">06 · Served</p>
           <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)]">Pull up<br /><span className="text-chili">a chair.</span></h2>
-          <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-bark/70">Chai, a stack of house biscuits, bun maska, hot samosas, and a filter kaapi for the one friend who insists.</p>
+          <p className="mt-6 max-w-sm text-[16px] leading-relaxed text-bark/70">Dudh cha, a stack of toast biscuits, bon ruti, hot shingara, and a rong cha for the one friend who takes it without milk.</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <button className="btn btn-dark" onClick={() => scrollToId('the-counter')}>See the menu <span aria-hidden>→</span></button>
             <button className="btn btn-ghost" onClick={() => scrollToId('visit')}><span>Find us</span></button>

@@ -42,13 +42,14 @@ export default function Hero() {
     <section id="top" ref={root} className="relative flex h-svh min-h-[620px] items-start overflow-hidden bg-[radial-gradient(ellipse_at_62%_42%,#fbefd6_0%,#f3e4c6_55%,#e8d2a6_100%)] md:items-center">
       <div className="hero-copy relative z-10 mx-auto grid w-full max-w-7xl gap-6 px-4 sm:px-8 md:grid-cols-[1fr_1.1fr]">
         <div className="self-start pt-20 md:self-center md:pt-0">
-          <p className="hero-fade eyebrow mb-4 text-chili md:mb-5">Chai house · since the first boil</p>
+          <p className="hero-fade eyebrow mb-4 text-chili md:mb-5">Cha house · since the first boil</p>
           <h1 className="display text-[clamp(3.4rem,9vw,8.5rem)]">
-            <span className="hero-line block overflow-hidden pb-2"><span className="block">Chai first,</span></span>
+            <span className="hero-line block overflow-hidden pb-2"><span className="block">Cha first,</span></span>
             <span className="hero-line block overflow-hidden pb-2"><span className="block italic text-chili">always.</span></span>
           </h1>
-          <p className="hero-fade mt-5 max-w-md text-[15px] leading-relaxed text-bark/75 md:mt-6 md:text-[17px]">
-            A small chai house in Old Delhi. Ginger pounded every morning, milk boiled up three times, poured from as high as the arm goes.
+          <p lang="bn" className="hero-fade bangla mt-1 text-[clamp(1.1rem,2.4vw,1.9rem)] md:mt-2 font-semibold text-bark/70">চা আগে, সবসময়।</p>
+          <p className="hero-fade mt-3 max-w-md text-[15px] leading-relaxed text-bark/75 md:mt-6 md:text-[17px]">
+            A small cha house in Puran Dhaka. Ginger pounded every morning, milk boiled up three times, poured from as high as the arm goes.
           </p>
           <div className="hero-fade mt-6 flex flex-wrap gap-3 md:mt-8">
             <button className="btn btn-dark" onClick={() => scrollToId('the-counter')}>See the menu <span aria-hidden>→</span></button>
@@ -59,7 +60,7 @@ export default function Hero() {
       </div>
 
       <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute bottom-[3%] left-1/2 w-[min(94vw,460px)] -translate-x-1/2 md:bottom-auto md:left-auto md:right-[2%] md:top-1/2 md:w-[min(52vw,740px)] md:translate-x-0 md:-translate-y-1/2">
+        <div className="absolute bottom-[3%] left-1/2 w-[min(80vw,420px)] -translate-x-1/2 md:bottom-auto md:left-auto md:right-[2%] md:top-1/2 md:w-[min(52vw,740px)] md:translate-x-0 md:-translate-y-1/2">
           <Svg name="hero" className="hero-art will-change-transform" />
 
           <div className="sticker sticker-a absolute left-[8%] top-[-6%]">
@@ -74,8 +75,8 @@ export default function Hero() {
           </div>
           <div className="sticker sticker-c absolute left-[-2%] top-[40%] hidden md:block">
             <div className="bob rounded-[2rem] bg-mustard px-6 py-4 text-bark shadow-lg" style={{ ['--r' as string]: '-6deg', animationDelay: '-3s' }}>
-              <span className="block font-serif text-3xl font-extrabold leading-none">₹20</span>
-              <span className="eyebrow text-[8px]">a cutting</span>
+              <span className="block font-serif text-3xl font-extrabold leading-none"><span className="bangla font-bold">৳</span>20</span>
+              <span className="eyebrow text-[8px]">a glass</span>
             </div>
           </div>
           <div className="sticker sticker-d absolute right-[-2%] top-[36%] hidden md:block">
@@ -88,7 +89,7 @@ export default function Hero() {
       </div>
 
       <div className="hero-pour pointer-events-none invisible absolute inset-x-0 bottom-10 z-10 translate-y-6 text-center opacity-0">
-        <p className="eyebrow text-bark/70">Cutting chai · 90 ml · ₹20 · 6 am to 11 pm, every day</p>
+        <p className="eyebrow text-bark/70">Dudh cha · 90 ml · ৳20 · 6 am to 11 pm, every day</p>
       </div>
       <div className="scroll-hint hero-fade absolute bottom-5 left-1/2 z-10 hidden -translate-x-1/2 text-center md:block">
         <span className="eyebrow inline-flex items-center gap-2 text-bark/60">Scroll for the first pan <span className="inline-block animate-bounce">↓</span></span>

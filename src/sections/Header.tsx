@@ -6,7 +6,7 @@ import { BRAND, MENU } from '../lib/data'
 import { scrollToId } from '../lib/scroll'
 
 const LINKS = [
-  ['The chai', 'the-first-pan'],
+  ['The cha', 'the-first-pan'],
   ['The pour', 'the-long-pour'],
   ['House rules', 'house-rules'],
   ['Menu', 'the-counter'],
@@ -68,7 +68,7 @@ export default function Header() {
           <Svg name="brand-glass" className="w-[22px] md:w-[26px]" />
           <span className="leading-tight">
             <span className="block font-serif text-[17px] font-bold">{BRAND} <span className="text-chili">Café</span></span>
-            <span className="eyebrow hidden text-[9px] opacity-60 sm:block">Chai house · Old Delhi</span>
+            <span className="eyebrow hidden text-[9px] opacity-60 sm:block">Cha house · <span lang="bn" className="bangla normal-case tracking-normal">পুরান ঢাকা</span></span>
           </span>
         </a>
         <nav className="flex items-center gap-2">
