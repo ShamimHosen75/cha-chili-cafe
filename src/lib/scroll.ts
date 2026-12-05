@@ -44,3 +44,17 @@ export function liveWhileVisible(el: Element | null) {
   if (!el) return
   ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', toggleClass: { targets: el, className: 'is-live' } })
 }
+
+/** Freeze the page under a modal. Pads for the scrollbar so the layout does not jump sideways. */
+export function lockScroll() {
+  const gap = window.innerWidth - document.documentElement.clientWidth
+  lenis?.stop()
+  document.documentElement.style.overflow = 'hidden'
+  if (gap > 0) document.body.style.paddingRight = `${gap}px`
+}
+
+export function unlockScroll() {
+  document.documentElement.style.overflow = ''
+  document.body.style.paddingRight = ''
+  lenis?.start()
+}
