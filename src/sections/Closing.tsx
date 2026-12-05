@@ -140,8 +140,10 @@ export function Footer() {
       </div>
       <div className="mx-auto mt-16 max-w-7xl px-4 sm:px-8">
         <div className="flex items-end justify-between gap-4">
-          <p className="display select-none whitespace-nowrap text-[clamp(3rem,11vw,10.5rem)] leading-[.85] text-[#4a2616]">{BRAND} Café</p>
-          <Svg name="footer-glass" className="hidden w-20 shrink-0 text-[#5a301b] sm:block md:w-28 [&_path]:fill-none [&_path]:stroke-current [&_path]:[stroke-width:3] [&_path:nth-child(2)]:fill-[#7a4a2a] [&_path:nth-child(2)]:stroke-none" />
+          <p className="footer-mark display select-none whitespace-nowrap text-[clamp(3rem,11vw,10.5rem)] leading-[.85]">
+            <span className="footer-mark-glow">{BRAND}</span> <span className="text-cream">Café</span>
+          </p>
+          <Svg name="footer-glass" className="footer-glass hidden w-20 shrink-0 text-mustard sm:block md:w-28 [&_path]:fill-none [&_path]:stroke-current [&_path]:[stroke-width:3] [&_path:nth-child(2)]:fill-chili [&_path:nth-child(2)]:stroke-none" />
         </div>
       </div>
       <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 border-t border-cream/10 px-4 py-6 sm:px-8">

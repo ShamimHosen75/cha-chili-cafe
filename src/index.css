@@ -137,3 +137,19 @@ body {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
 }
 .serve-art > svg { overflow: visible; }
+
+/* Footer wordmark: saffron → chili gradient with a slow warm shimmer */
+.footer-mark-glow {
+  background: linear-gradient(100deg, var(--color-mustard) 0%, #f4c46a 22%, var(--color-chili) 48%, var(--color-mustard) 74%, #f4c46a 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 28px rgba(233, 168, 58, .22));
+  animation: footer-mark-shimmer 9s ease-in-out infinite alternate;
+}
+@keyframes footer-mark-shimmer {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+.footer-glass { filter: drop-shadow(0 0 18px rgba(233, 168, 58, .25)); }
