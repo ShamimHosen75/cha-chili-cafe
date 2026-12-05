@@ -166,3 +166,7 @@ body {
 /* Bangla accents: Hind Siliguri keeps the conjuncts readable at small sizes. */
 .bangla { font-family: var(--font-bangla); letter-spacing: 0; line-height: 1.35; }
 .serve-art svg { overflow: visible; }
+
+/* item popup art: size by height so the svg box hugs the picture (lets the kitchen frames keep round corners) */
+.iv-art { display: flex; align-items: center; justify-content: center; }
+.iv-art > svg { width: auto; height: 100%; max-width: 100%; border-radius: 1.25rem; overflow: hidden; }

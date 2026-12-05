@@ -19,10 +19,10 @@ export const MENU = [
 ] as const
 
 export const KITCHEN = [
-  { name: 'Keema Bhuna', note: 'With bon ruti · till 1 pm', price: 140, art: 'kitchen-keema' },
-  { name: 'Dim Toast', note: 'Egg-dipped toast · green chilli', price: 70, art: 'kitchen-akuri' },
-  { name: 'Plum Cake', note: 'Old Dhaka bakery style', price: 60, art: 'kitchen-cake' },
-  { name: 'Cold Coffee', note: 'Thick, with a cocoa swirl', price: 150, art: 'kitchen-coffee' },
+  { name: 'Keema Bhuna', bn: 'কিমা ভুনা', note: 'With bon ruti · till 1 pm', price: 140, art: 'kitchen-keema', tint: '#efd3bd', tags: ['Beef mince', 'Slow cooked', 'Spicy'], copy: 'Minced beef bhuna, cooked down with onion, ginger and garam masala until it clings to the spoon. Mop it up with a buttered bon ruti.' },
+  { name: 'Dim Toast', bn: 'ডিম টোস্ট', note: 'Egg-dipped toast · green chilli', price: 70, art: 'kitchen-akuri', tint: '#efe0b4', tags: ['Egg', 'Green chilli', 'Crisp'], copy: 'Thick bread dipped in egg beaten with onion and green chilli, fried in a little butter till the edges go lacy. Best with a dudh cha.' },
+  { name: 'Plum Cake', bn: 'প্লাম কেক', note: 'Old Dhaka bakery style', price: 60, art: 'kitchen-cake', tint: '#ecd6c6', tags: ['Fruity', 'Dense', 'Sweet'], copy: 'The old Dhaka bakery slice: dense, buttery and studded with raisins and candied peel. Cut thick, never warmed, always with cha.' },
+  { name: 'Cold Coffee', bn: 'কোল্ড কফি', note: 'Thick, with a cocoa swirl', price: 150, art: 'kitchen-coffee', tint: '#e2d6c8', tags: ['Iced', 'Thick', 'Cocoa'], copy: 'Blended with milk and ice cream until it barely moves up the straw, finished with a cocoa swirl. For the afternoons that are too hot for cha.' },
 ]
 
 export const REVIEWS = [

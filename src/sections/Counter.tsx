@@ -1,27 +1,28 @@
-import { useRef, useState } from 'react'
+import { useCallback, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Svg } from '../art'
-import { useCart } from '../lib/cart'
+import AddButton from '../components/AddButton'
+import ItemView, { type ViewItem } from '../components/ItemView'
 import { KITCHEN, MENU } from '../lib/data'
 
-function AddButton({ id }: { id: string }) {
-  const { add } = useCart()
-  const [done, setDone] = useState(false)
-  return (
-    <button
-      onClick={() => { add(id); setDone(true); window.setTimeout(() => setDone(false), 1100) }}
-      className="relative overflow-hidden rounded-full bg-bark px-4 py-2 text-xs font-medium text-cream transition-colors duration-300 hover:bg-chili"
-    >
-      <span className={`block transition-transform duration-300 ease-out ${done ? '-translate-y-[180%]' : ''}`}>Add +</span>
-      <span className={`absolute inset-0 grid place-items-center transition-transform duration-300 ease-out ${done ? '' : 'translate-y-[180%]'}`}>Added ✓</span>
-    </button>
-  )
-}
+const MENU_VIEW: ViewItem[] = MENU.map((m) => ({ ...m }))
+const KITCHEN_VIEW: ViewItem[] = KITCHEN.map((k) => ({ ...k, id: k.name, sub: k.note }))
+type List = 'menu' | 'kitchen'
 
 export default function Counter() {
   const root = useRef<HTMLElement>(null)
+  const [view, setView] = useState<{ list: List; index: number } | null>(null)
+  const getOrigin = useCallback((index: number) => {
+    const list = view?.list ?? 'menu'
+    const el = root.current
+    return {
+      card: el?.querySelector<HTMLElement>(`[data-card="${list}-${index}"]`) ?? null,
+      trigger: el?.querySelector<HTMLElement>(`[data-view="${list}-${index}"]`) ?? null,
+    }
+  }, [view?.list])
+  const closeView = useCallback(() => setView(null), [])
   useGSAP(() => {
     const q = gsap.utils.selector(root)
     gsap.from(q('.counter-head > *'), { y: 40, autoAlpha: 0, stagger: 0.08, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: q('.counter-head')[0], start: 'top 82%' } })
@@ -66,7 +67,7 @@ export default function Counter() {
 
         <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {MENU.map((m, i) => (
-            <article key={m.id} className="menu-card group flex flex-col rounded-[1.75rem] p-5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(60,30,10,.45)]" style={{ background: m.tint }}>
+            <article key={m.id} data-card={`menu-${i}`} onClick={() => setView({ list: 'menu', index: i })} className="menu-card group flex cursor-pointer flex-col rounded-[1.75rem] p-5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(60,30,10,.45)]" style={{ background: m.tint }}>
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-bark/50">{String(i + 1).padStart(2, '0')} / 06</span>
                 <span className="rounded-full bg-bark px-2.5 py-1 font-mono text-[11px] text-cream"><span className="bangla">৳</span>{m.price}</span>
@@ -80,7 +81,18 @@ export default function Counter() {
               </div>
               <div className="mt-auto flex items-center justify-between border-t border-bark/10 pt-4">
                 <span className="eyebrow text-[10px] text-bark/55">Per serve · <span className="bangla">৳</span>{m.price}</span>
-                <AddButton id={m.id} />
+                <div className="flex items-center gap-2">
+                  <button
+                    data-view={`menu-${i}`}
+                    onClick={(e) => { e.stopPropagation(); setView({ list: 'menu', index: i }) }}
+                    aria-label={`View ${m.name}`}
+                    aria-haspopup="dialog"
+                    className="rounded-full border border-bark/25 px-4 py-2 text-xs font-medium transition-colors duration-300 hover:border-bark hover:bg-bark hover:text-cream"
+                  >
+                    View
+                  </button>
+                  <AddButton id={m.id} />
+                </div>
               </div>
             </article>
           ))}
@@ -92,12 +104,19 @@ export default function Counter() {
             <p className="eyebrow text-bark/50">Hot plates · 8 am onwards</p>
           </div>
           <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-            {KITCHEN.map((k) => (
-              <article key={k.name} className="kitchen-card group">
-                <div className="relative overflow-hidden rounded-2xl">
+            {KITCHEN.map((k, i) => (
+              <article key={k.name} data-card={`kitchen-${i}`} onClick={() => setView({ list: 'kitchen', index: i })} className="kitchen-card group cursor-pointer">
+                <button
+                  data-view={`kitchen-${i}`}
+                  onClick={(e) => { e.stopPropagation(); setView({ list: 'kitchen', index: i }) }}
+                  aria-label={`View ${k.name}`}
+                  aria-haspopup="dialog"
+                  className="relative block w-full overflow-hidden rounded-2xl text-left"
+                >
+                  <span className="absolute bottom-3 right-3 z-10 translate-y-2 rounded-full bg-cream/90 px-3 py-1.5 text-[11px] font-medium text-bark opacity-0 shadow-sm transition-[opacity,transform] duration-300 group-hover:translate-y-0 group-hover:opacity-100">View</span>
                   <span className="absolute left-3 top-3 z-10 rounded-full bg-bark px-2 py-1 font-mono text-[10px] text-cream"><span className="bangla">৳</span>{k.price}</span>
                   <Svg name={k.art} className="transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
-                </div>
+                </button>
                 <div className="mt-3 flex items-start justify-between gap-2">
                   <div>
                     <h4 className="font-serif text-lg font-bold leading-tight">{k.name}</h4>
@@ -110,6 +129,16 @@ export default function Counter() {
           </div>
         </div>
       </div>
+      {view && (
+        <ItemView
+          key={`${view.list}-${view.index}`}
+          items={view.list === 'menu' ? MENU_VIEW : KITCHEN_VIEW}
+          start={view.index}
+          label={view.list === 'menu' ? 'The counter' : 'The kitchen'}
+          getOrigin={getOrigin}
+          onClosed={closeView}
+        />
+      )}
     </section>
   )
 }
