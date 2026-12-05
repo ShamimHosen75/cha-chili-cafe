@@ -15,6 +15,7 @@
   --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", system-ui, Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-bangla: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
 }
 
 html.lenis, html.lenis body { height: auto; }
@@ -83,10 +84,18 @@ body {
 .chai-stream-shine { stroke-dasharray: 35 9; animation: flowing-chai .8s linear infinite; animation-play-state: paused; }
 .craft-pour-flow path:last-child { stroke-dasharray: 55 12; animation: craft-flow .7s linear infinite; animation-play-state: paused; }
 .craft-vapor { animation: craft-steam 5s ease-in-out infinite; animation-play-state: paused; }
-.is-live :is(.flame-jet, .boil-bubble, .vapor, .chai-stream, .chai-stream-shine, .craft-pour-flow path, .craft-vapor) { animation-play-state: running; }
+.is-live :is(.pour-shine, .pour-ring, .pour-froth, .flame-jet, .boil-bubble, .vapor, .chai-stream, .chai-stream-shine, .craft-pour-flow path, .craft-vapor) { animation-play-state: running; }
 @keyframes flame-flicker { from { transform: scaleY(.86); } to { transform: scaleY(1.12); } }
 @keyframes chai-bubble { 0%, 100% { transform: scale(.6); opacity: .2; } 50% { transform: scale(1.1) translateY(-4px); opacity: .8; } }
 @keyframes brewing-steam { 0% { transform: translateY(20px) scaleX(.9); opacity: 0; } 35% { opacity: .9; } 100% { transform: translateY(-60px) scaleX(1.2); opacity: 0; } }
+/* Rings spreading where the long pour hits the tea. */
+.pour-ring { transform-box: fill-box; transform-origin: center; animation: pour-ring 0.9s ease-out infinite; animation-play-state: paused; }
+.pour-shine { stroke-dasharray: 18 8; animation: pour-flow .42s linear infinite; animation-play-state: paused; }
+@keyframes pour-flow { to { stroke-dashoffset: -26; } }
+.pour-ring-two { animation-delay: -0.45s; }
+.pour-froth { transform-box: fill-box; transform-origin: center; animation: pour-froth .35s ease-in-out infinite alternate; animation-play-state: paused; }
+@keyframes pour-ring { from { transform: scale(.45); opacity: .95; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes pour-froth { from { transform: scale(.85, .8); } to { transform: scale(1.15, 1.1); } }
 @keyframes flowing-chai { to { stroke-dashoffset: -22; } }
 @keyframes craft-flow { to { stroke-dashoffset: -80; } }
 @keyframes craft-steam { 0%, 100% { opacity: .35; transform: translateY(0); } 50% { opacity: .7; transform: translateY(-10px); } }
@@ -153,3 +162,7 @@ body {
   to { background-position: 100% 50%; }
 }
 .footer-glass { filter: drop-shadow(0 0 18px rgba(233, 168, 58, .25)); }
+
+/* Bangla accents: Hind Siliguri keeps the conjuncts readable at small sizes. */
+.bangla { font-family: var(--font-bangla); letter-spacing: 0; line-height: 1.35; }
+.serve-art svg { overflow: visible; }

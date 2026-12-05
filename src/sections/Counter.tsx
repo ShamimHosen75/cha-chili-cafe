@@ -55,7 +55,8 @@ export default function Counter() {
         <div className="counter-head grid gap-6 md:grid-cols-[1.4fr_1fr] md:items-end">
           <div>
             <p className="eyebrow mb-4 text-chili">08 · The counter</p>
-            <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)]">Chai, and<br /><span className="text-chili">what goes with it.</span></h2>
+            <h2 className="display text-[clamp(2.6rem,5.6vw,5.2rem)]">Cha, and<br /><span className="text-chili">what goes with it.</span></h2>
+            <p lang="bn" className="bangla mt-3 text-xl text-bark/60">চা, আর সাথে যা কিছু</p>
           </div>
           <div className="md:pb-3">
             <p className="eyebrow mb-3 text-bark/50">The daily counter · small batch</p>
@@ -68,17 +69,17 @@ export default function Counter() {
             <article key={m.id} className="menu-card group flex flex-col rounded-[1.75rem] p-5 transition-shadow duration-500 hover:shadow-[0_30px_60px_-30px_rgba(60,30,10,.45)]" style={{ background: m.tint }}>
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-bark/50">{String(i + 1).padStart(2, '0')} / 06</span>
-                <span className="rounded-full bg-bark px-2.5 py-1 font-mono text-[11px] text-cream">₹{m.price}</span>
+                <span className="rounded-full bg-bark px-2.5 py-1 font-mono text-[11px] text-cream"><span className="bangla">৳</span>{m.price}</span>
               </div>
               <Svg name={m.art} className="card-art -mx-2 mt-1 will-change-transform" />
-              <h3 className="mt-2 font-serif text-[26px] font-bold leading-tight">{m.name}</h3>
+              <h3 className="mt-2 font-serif text-[26px] font-bold leading-tight">{m.name} <span lang="bn" className="bangla text-[18px] font-medium text-bark/55">{m.bn}</span></h3>
               <p className="eyebrow mt-1 text-[10px] text-bark/55">{m.sub}</p>
               <p className="mt-3 text-[14.5px] leading-relaxed text-bark/70">{m.copy}</p>
               <div className="mb-5 mt-4 flex flex-wrap gap-1.5">
                 {m.tags.map((t) => <span key={t} className="eyebrow rounded-full border border-bark/20 px-2 py-1 text-[9px]">{t}</span>)}
               </div>
               <div className="mt-auto flex items-center justify-between border-t border-bark/10 pt-4">
-                <span className="eyebrow text-[10px] text-bark/55">Per serve · ₹{m.price}</span>
+                <span className="eyebrow text-[10px] text-bark/55">Per serve · <span className="bangla">৳</span>{m.price}</span>
                 <AddButton id={m.id} />
               </div>
             </article>
@@ -94,7 +95,7 @@ export default function Counter() {
             {KITCHEN.map((k) => (
               <article key={k.name} className="kitchen-card group">
                 <div className="relative overflow-hidden rounded-2xl">
-                  <span className="absolute left-3 top-3 z-10 rounded-full bg-bark px-2 py-1 font-mono text-[10px] text-cream">₹{k.price}</span>
+                  <span className="absolute left-3 top-3 z-10 rounded-full bg-bark px-2 py-1 font-mono text-[10px] text-cream"><span className="bangla">৳</span>{k.price}</span>
                   <Svg name={k.art} className="transition-transform duration-700 ease-out group-hover:scale-[1.06]" />
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-2">
